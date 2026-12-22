@@ -217,6 +217,7 @@ app.get("/api/orders", async (req, res) => {
   ok(res, (await ordersOf(customerId)).map(publicOrder));
 });
 
+require("./website")(app);
 app.use((req, res, next) => next(new ShopError("NOT_FOUND", "Route not found.", 404)));
 
 // eslint-disable-next-line no-unused-vars

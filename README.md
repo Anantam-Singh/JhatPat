@@ -76,6 +76,11 @@ The items are held for 15 minutes while someone pays. The server checks Razorpay
 payment and places the order. If the shopper closes the window, the items go back on the shelf. If the page closes
 after paying, the server finds the payment within a minute. Cancelling a paid order refunds it.
 
+## Publishing
+
+`render.yaml` sets this app up on [Render](https://render.com) as one service: the server also delivers the website.
+The steps for all three apps are in SurgeOps' `docs/PUBLISHING.md`.
+
 ## Tests
 
 `npm test`. They use stand-ins for Razorpay and Stockroom.
