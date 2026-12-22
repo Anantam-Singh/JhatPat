@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, randomId, rupees } from "./api";
 import { payOnline } from "./payOnline";
-import AddressBook from "./Address";
+import AddressBook, { askForAddress } from "./Address";
 import { fullAddress, km } from "./delivery";
 import Dialog from "./Dialog";
 import PackArt from "./PackArt";
@@ -231,7 +231,11 @@ export default function Cart({ shop, customerId, config, addresses, coupons, ser
           </fieldset>
 
           <div className="pay-bar">
-            <button className="big" disabled={busy || !chosen || !service.current || (couponCode && !coupon)} onClick={submit}>
+            <button
+              className="big"
+              disabled={chosen && (busy || !service.current || (couponCode && !coupon))}
+              onClick={chosen ? submit : () => askForAddress(addresses.place, onLocation)}
+            >
               {busy ? "Placing order…" : !chosen ? "Add your address to continue" : method === "online" ? `Pay ${rupees(total)}` : `Place order for ${rupees(total)}`}
             </button>
           </div>
